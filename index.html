@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Config Toolkit - JSON/YAML/TOML Converter & Validator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Config Toolkit</h1>
+            <p class="subtitle">Convert, validate, and compare JSON, YAML, and TOML instantly</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+            <button class="tab-btn active" data-tab="converter">
+                <span class="tab-icon">🔄</span>
+                Converter
+            </button>
+            <button class="tab-btn" data-tab="validator">
+                <span class="tab-icon">✓</span>
+                Validator
+            </button>
+            <button class="tab-btn" data-tab="diff">
+                <span class="tab-icon">📊</span>
+                Diff Viewer
+            </button>
+            <button class="tab-btn" data-tab="formatter">
+                <span class="tab-icon">✨</span>
+                Formatter
+            </button>
+        </nav>
+
+        <!-- Converter Tab -->
+        <div id="converter" class="tab-content active">
+            <div class="converter-container">
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <h3>Input</h3>
+                        <div class="panel-controls">
+                            <select id="inputFormat" class="format-select">
+                                <option value="json">JSON</option>
+                                <option value="yaml">YAML</option>
+                                <option value="toml">TOML</option>
+                            </select>
+                            <button id="loadSampleBtn" class="btn btn-sm">Load Sample</button>
+                            <button id="clearInputBtn" class="btn btn-sm">Clear</button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="line-numbers" id="inputLineNumbers"></div>
+                        <textarea 
+                            id="inputEditor" 
+                            class="code-editor"
+                            placeholder="Paste your JSON, YAML, or TOML here..."
+                            spellcheck="false"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="converter-actions">
+                    <button id="convertBtn" class="btn btn-primary btn-convert">
+                        <span class="convert-icon">→</span>
+                        Convert
+                    </button>
+                    <button id="swapBtn" class="btn btn-secondary" title="Swap input/output">
+                        <span>⇄</span>
+                    </button>
+                    <button id="copyOutputBtn" class="btn btn-secondary">
+                        <span>📋</span>
+                        Copy
+                    </button>
+                </div>
+
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <h3>Output</h3>
+                        <div class="panel-controls">
+                            <select id="outputFormat" class="format-select">
+                                <option value="json">JSON</option>
+                                <option value="yaml" selected>YAML</option>
+                                <option value="toml">TOML</option>
+                            </select>
+                            <button id="downloadBtn" class="btn btn-sm">
+                                <span>⬇</span> Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="line-numbers" id="outputLineNumbers"></div>
+                        <textarea 
+                            id="outputEditor" 
+                            class="code-editor"
+                            placeholder="Converted output will appear here..."
+                            spellcheck="false"
+                            readonly
+                        ></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Examples -->
+            <div class="examples-section">
+                <h3>📚 Quick Examples</h3>
+                <div class="examples-grid">
+                    <button class="example-card" data-format="json" data-example="package">
+                        <div class="example-title">Package.json</div>
+                        <div class="example-lang">JSON → YAML/TOML</div>
+                    </button>
+                    <button class="example-card" data-format="toml" data-example="cargo">
+                        <div class="example-title">Cargo.toml</div>
+                        <div class="example-lang">TOML → JSON/YAML</div>
+                    </button>
+                    <button class="example-card" data-format="yaml" data-example="docker">
+                        <div class="example-title">Docker Compose</div>
+                        <div class="example-lang">YAML → JSON/TOML</div>
+                    </button>
+                    <button class="example-card" data-format="json" data-example="config">
+                        <div class="example-title">App Config</div>
+                        <div class="example-lang">JSON → YAML/TOML</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Validator Tab -->
+        <div id="validator" class="tab-content">
+            <div class="validator-container">
+                <div class="validator-left">
+                    <div class="panel-header">
+                        <h3>Data to Validate</h3>
+                        <div class="panel-controls">
+                            <select id="validatorFormat" class="format-select">
+                                <option value="json">JSON</option>
+                                <option value="yaml">YAML</option>
+                                <option value="toml">TOML</option>
+                            </select>
+                            <button id="validateBtn" class="btn btn-primary">
+                                Validate
+                            </button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="line-numbers" id="validatorLineNumbers"></div>
+                        <textarea 
+                            id="validatorEditor" 
+                            class="code-editor"
+                            placeholder="Paste your data here to validate..."
+                            spellcheck="false"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="validator-right">
+                    <div class="panel-header">
+                        <h3>JSON Schema (Optional)</h3>
+                        <button id="clearSchemaBtn" class="btn btn-sm">Clear Schema</button>
+                    </div>
+                    <div class="editor-wrapper">
+                        <textarea 
+                            id="schemaEditor" 
+                            class="code-editor"
+                            placeholder='Optional: Paste JSON Schema here...\nExample:\n{\n  "type": "object",\n  "properties": {\n    "name": { "type": "string" }\n  },\n  "required": ["name"]\n}'
+                            spellcheck="false"
+                        ></textarea>
+                    </div>
+
+                    <div class="validation-results">
+                        <h4>Validation Results</h4>
+                        <div id="validationOutput" class="validation-output">
+                            Click "Validate" to check your data
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diff Viewer Tab -->
+        <div id="diff" class="tab-content">
+            <div class="diff-container">
+                <div class="diff-panel">
+                    <div class="panel-header">
+                        <h3>Before</h3>
+                        <select id="beforeFormat" class="format-select">
+                            <option value="json">JSON</option>
+                            <option value="yaml">YAML</option>
+                            <option value="toml">TOML</option>
+                        </select>
+                    </div>
+                    <div class="editor-wrapper">
+                        <textarea 
+                            id="beforeEditor" 
+                            class="code-editor"
+                            placeholder="Paste original version here..."
+                            spellcheck="false"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="diff-actions">
+                    <button id="compareDiffBtn" class="btn btn-primary">
+                        Compare
+                    </button>
+                </div>
+
+                <div class="diff-panel">
+                    <div class="panel-header">
+                        <h3>After</h3>
+                        <select id="afterFormat" class="format-select">
+                            <option value="json">JSON</option>
+                            <option value="yaml">YAML</option>
+                            <option value="toml">TOML</option>
+                        </select>
+                    </div>
+                    <div class="editor-wrapper">
+                        <textarea 
+                            id="afterEditor" 
+                            class="code-editor"
+                            placeholder="Paste modified version here..."
+                            spellcheck="false"
+                        ></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diff-results">
+                <div class="panel-header">
+                    <h3>Differences</h3>
+                    <div class="diff-stats" id="diffStats"></div>
+                </div>
+                <div id="diffOutput" class="diff-output">
+                    Paste content in both editors and click "Compare"
+                </div>
+            </div>
+        </div>
+
+        <!-- Formatter Tab -->
+        <div id="formatter" class="tab-content">
+            <div class="formatter-container">
+                <div class="formatter-panel">
+                    <div class="panel-header">
+                        <h3>Format & Beautify</h3>
+                        <div class="panel-controls">
+                            <select id="formatterFormat" class="format-select">
+                                <option value="json">JSON</option>
+                                <option value="yaml">YAML</option>
+                                <option value="toml">TOML</option>
+                            </select>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="minifyCheckbox">
+                                Minify
+                            </label>
+                            <label class="indent-label">
+                                Indent:
+                                <select id="indentSize" class="indent-select">
+                                    <option value="2" selected>2 spaces</option>
+                                    <option value="4">4 spaces</option>
+                                    <option value="tab">Tabs</option>
+                                </select>
+                            </label>
+                            <button id="formatBtn" class="btn btn-primary">
+                                Format
+                            </button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper large">
+                        <div class="line-numbers" id="formatterLineNumbers"></div>
+                        <textarea 
+                            id="formatterEditor" 
+                            class="code-editor"
+                            placeholder="Paste your messy config here to format it..."
+                            spellcheck="false"
+                        ></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ using js-yaml, @iarna/toml • <a href="https://github.com/yourusername/config-toolkit" target="_blank">View on GitHub</a></p>
+            <p class="footer-note">All processing happens in your browser - your data never leaves your device</p>
+        </footer>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@iarna/toml@2.2.5/toml.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ajv@8.12.0/dist/ajv7.min.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/converters.js"></script>
+    <script src="js/diff.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
